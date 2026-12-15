@@ -2,7 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: wil-playground
-  namespace: dev
+  labels:
+    app: wil-playground
 spec:
   replicas: 1
   selector:
@@ -14,7 +15,7 @@ spec:
         app: wil-playground
     spec:
       containers:
-        - name: wil-playground
+        - name: playground
           image: wil42/playground:v1
           ports:
             - containerPort: 8888
